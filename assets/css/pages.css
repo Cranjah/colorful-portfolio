@@ -1,0 +1,246 @@
+.hero {
+  padding-block: var(--s-7) var(--s-8);
+  overflow: hidden;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+  grid-template-areas:
+    "text    plant"
+    "actions redraw";
+  gap: var(--s-6) clamp(var(--s-6), 4vw, var(--s-8));
+  align-items: end;
+}
+
+.hero__text {
+  grid-area: text;
+}
+
+.hero__actions {
+  display: contents;
+}
+
+.hero__actions .button-row {
+  grid-area: actions;
+  align-self: start;
+}
+
+.hero__actions .herbarium__redraw {
+  grid-area: redraw;
+  align-self: start;
+  justify-self: center;
+}
+
+.hero__name {
+  margin-bottom: var(--s-5);
+  font-size: var(--fs-s);
+  font-weight: 600;
+  font-stretch: var(--stretch-schmal);
+  color: var(--c-flechte);
+}
+
+.hero__title {
+  font-size: var(--fs-hero);
+  font-weight: 750;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.022em;
+  max-width: 14ch;
+  hyphens: manual;
+}
+
+.hero__lead {
+  margin-top: var(--s-6);
+}
+
+.herbarium {
+  grid-area: plant;
+  position: relative;
+}
+
+.herbarium__stage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: calc(100vh - var(--header-h) - 10rem);
+  margin-inline: auto;
+}
+
+.herbarium__stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.herbarium__paint {
+  mix-blend-mode: multiply;
+}
+
+.herbarium__redraw {
+  display: none;
+  background: var(--c-papier-hell);
+}
+
+.js .herbarium__redraw {
+  display: inline-flex;
+}
+
+@media (min-width: 60.01rem) and (max-width: 79.99rem) {
+  .herbarium__stage {
+    max-height: 60vh;
+  }
+}
+
+@media (max-width: 60rem) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "text"
+      "actions"
+      "plant";
+  }
+
+  .hero__actions {
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+
+  .hero__actions .button-row {
+    display: contents;
+  }
+
+  .herbarium__stage {
+    aspect-ratio: 1 / 1;
+    max-height: none;
+    width: 100%;
+  }
+}
+
+.coding {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--s-7) clamp(var(--s-6), 5vw, var(--s-9));
+  align-items: start;
+}
+
+.coding h2 {
+  font-size: var(--fs-xxl);
+  font-stretch: var(--stretch-maximal);
+}
+
+.coding__text > * + * {
+  margin-top: var(--s-5);
+}
+
+@media (max-width: 56rem) {
+  .coding {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: var(--s-6) var(--s-8);
+}
+
+.about__body > * + * {
+  margin-top: var(--s-6);
+}
+
+@media (max-width: 48rem) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact__mail {
+  display: inline-block;
+  margin-top: var(--s-6);
+  font-size: clamp(1.1rem, 5.1vw, 3.6rem);
+  font-weight: 700;
+  font-stretch: var(--stretch-schmal);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 2px;
+}
+
+.contact .button-row {
+  margin-top: var(--s-6);
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--s-6) var(--s-8);
+}
+
+.profile-grid > h2 {
+  position: sticky;
+  top: calc(var(--header-h) + var(--s-5));
+  align-self: start;
+}
+
+@media (max-width: 48rem) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-grid > h2 {
+    position: static;
+  }
+}
+
+.cert-group {
+  margin-top: var(--s-6);
+}
+
+.cert-group h3 {
+  margin-bottom: var(--s-3);
+  font-size: var(--fs-m);
+  font-stretch: var(--stretch-normal);
+  letter-spacing: 0;
+}
+
+.prose {
+  max-width: 46rem;
+}
+
+.prose h2 {
+  margin-top: var(--s-7);
+  margin-bottom: var(--s-3);
+  font-size: var(--fs-l);
+}
+
+.prose h3 {
+  margin-top: var(--s-5);
+  margin-bottom: var(--s-2);
+  font-size: var(--fs-m);
+  font-stretch: var(--stretch-normal);
+  letter-spacing: 0;
+}
+
+.prose p,
+.prose ul {
+  margin-top: var(--s-3);
+}
+
+.prose ul {
+  padding-left: 1.2em;
+}
+
+.prose address {
+  font-style: normal;
+}
+
+.contact .lead {
+  margin-top: var(--s-5);
+}
+
+.prose a {
+  overflow-wrap: anywhere;
+}
